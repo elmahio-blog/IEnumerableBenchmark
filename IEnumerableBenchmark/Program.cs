@@ -14,6 +14,7 @@ public class EnumerationBenchmarks
     private IEnumerable<int> _interfaceEnumerable = null!;
     private IEnumerable<int> _linqEnumerable = null!;
     private IEnumerable<int> _yieldEnumerable = null!;
+    private int[] _array = null!;
 
     [Params(1000, 100_000)]
     public int N;
@@ -21,34 +22,34 @@ public class EnumerationBenchmarks
     [GlobalSetup]
     public void Setup()
     {
+        // Independent data sources
         _list = Enumerable.Range(1, N).ToList();
 
-        // Same data, but abstracted as interface
-        _interfaceEnumerable = _list;
+        _array = Enumerable.Range(1, N).ToArray();
 
-        // Deferred LINQ pipeline (iterator chain)
-        _linqEnumerable = _list
-            .Where(x => x % 2 == 0)
-            .Select(x => x * 2);
+        _interfaceEnumerable = Enumerable.Range(1, N);
 
-        // yield return (state machine allocation)
-        _yieldEnumerable = YieldSequence();
+        _linqEnumerable = Enumerable.Range(1, N)
+                                    .Where(x => x % 2 == 0)
+                                    .Select(x => x * 2);
+
+        _yieldEnumerable = CreateYieldSequence(N);
     }
 
-    private IEnumerable<int> YieldSequence()
+    private IEnumerable<int> CreateYieldSequence(int count)
     {
-        foreach (var x in _list)
+        for (int i = 1; i <= count; i++)
         {
-            if (x % 2 == 0)
-                yield return x * 2;
+            if (i % 2 == 0)
+                yield return i * 2;
         }
     }
 
     // -------------------------------
-    // BASELINE – Fastest Expected
+    // List - for (optimized)
     // -------------------------------
     [Benchmark(Baseline = true)]
-    public int List_For_Optimized()
+    public int List_For()
     {
         int sum = 0;
         var list = _list;
@@ -65,7 +66,7 @@ public class EnumerationBenchmarks
     }
 
     // -------------------------------
-    // List Foreach (struct enumerator)
+    // List - foreach
     // -------------------------------
     [Benchmark]
     public int List_Foreach()
@@ -82,10 +83,10 @@ public class EnumerationBenchmarks
     }
 
     // -------------------------------
-    // IEnumerable interface dispatch
+    // IEnumerable - foreach
     // -------------------------------
     [Benchmark]
-    public int IEnumerable_Interface_Foreach()
+    public int IEnumerable_Foreach()
     {
         int sum = 0;
 
@@ -99,19 +100,36 @@ public class EnumerationBenchmarks
     }
 
     // -------------------------------
-    // Deferred LINQ (iterator chain)
+    // Array - foreach
     // -------------------------------
     [Benchmark]
-    public int IEnumerable_Linq_Deferred()
+    public int Array_Foreach()
+    {
+        int sum = 0;
+
+        foreach (var x in _array)
+        {
+            if (x % 2 == 0)
+                sum += x * 2;
+        }
+
+        return sum;
+    }
+
+    // -------------------------------
+    // LINQ Deferred Execution
+    // -------------------------------
+    [Benchmark]
+    public int Linq_Deferred()
     {
         return _linqEnumerable.Sum();
     }
 
     // -------------------------------
-    // yield return state machine
+    // Yield State Machine
     // -------------------------------
     [Benchmark]
-    public int Yield_Return_Enumeration()
+    public int Yield_Enumeration()
     {
         int sum = 0;
 
@@ -131,9 +149,9 @@ public class EnumerationBenchmarks
     {
         int sum = 0;
 
-        if (_linqEnumerable.Any())   // first enumeration
+        if (_linqEnumerable.Any())
         {
-            foreach (var x in _linqEnumerable) // second enumeration
+            foreach (var x in _linqEnumerable)
             {
                 sum += x;
             }
@@ -143,7 +161,7 @@ public class EnumerationBenchmarks
     }
 
     // -------------------------------
-    // Span<T> (true hot path baseline)
+    // Span<T>
     // -------------------------------
     [Benchmark]
     public int Span_For()
@@ -161,79 +179,3 @@ public class EnumerationBenchmarks
         return sum;
     }
 }
-
-
-/*using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Running;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
-BenchmarkRunner.Run<EnumerationBenchmarks>();
-
-[MemoryDiagnoser] // Shows allocations
-public class EnumerationBenchmarks
-{
-    private List<int> _list = null!;
-    private IEnumerable<int> _ienumerable = null!;
-
-    [Params(1000, 100_000)]
-    public int N;
-
-    [GlobalSetup]
-    public void Setup()
-    {
-        _list = Enumerable.Range(1, N).ToList();
-        _ienumerable = _list; // same data, different abstraction
-    }
-
-    // 1️⃣ IEnumerable + LINQ
-    [Benchmark]
-    public int IEnumerable_Linq()
-    {
-        return _ienumerable
-            .Where(x => x % 2 == 0)
-            .Select(x => x * 2)
-            .Sum();
-    }
-
-    // 2️⃣ IEnumerable + foreach
-    [Benchmark]
-    public int IEnumerable_Foreach()
-    {
-        int sum = 0;
-        foreach (var x in _ienumerable)
-        {
-            if (x % 2 == 0)
-                sum += x * 2;
-        }
-        return sum;
-    }
-
-    // 3️⃣ List + foreach
-    [Benchmark]
-    public int List_Foreach()
-    {
-        int sum = 0;
-        foreach (var x in _list)
-        {
-            if (x % 2 == 0)
-                sum += x * 2;
-        }
-        return sum;
-    }
-
-    // 4️⃣ List + for (fastest baseline)
-    [Benchmark]
-    public int List_For()
-    {
-        int sum = 0;
-        for (int i = 0; i < _list.Count; i++)
-        {
-            var x = _list[i];
-            if (x % 2 == 0)
-                sum += x * 2;
-        }
-        return sum;
-    }
-}*/

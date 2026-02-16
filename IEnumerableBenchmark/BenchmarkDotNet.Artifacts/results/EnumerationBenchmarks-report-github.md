@@ -8,23 +8,25 @@ Intel Core i5-6300U CPU 2.40GHz (Max: 2.50GHz) (Skylake), 1 CPU, 4 logical and 2
 
 
 ```
-| Method                        | N      | Mean         | Error        | StdDev        | Median       | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
-|------------------------------ |------- |-------------:|-------------:|--------------:|-------------:|------:|--------:|-------:|----------:|------------:|
-| **List_For_Optimized**            | **1000**   |   **1,482.9 ns** |     **29.62 ns** |      **42.48 ns** |   **1,478.7 ns** |  **1.00** |    **0.04** |      **-** |         **-** |          **NA** |
-| List_Foreach                  | 1000   |     769.2 ns |     15.35 ns |      28.84 ns |     760.7 ns |  0.52 |    0.02 |      - |         - |          NA |
-| IEnumerable_Interface_Foreach | 1000   |     996.3 ns |     29.60 ns |      85.86 ns |     969.5 ns |  0.67 |    0.06 |      - |         - |          NA |
-| IEnumerable_Linq_Deferred     | 1000   |   4,565.3 ns |    268.40 ns |     791.37 ns |   4,528.8 ns |  3.08 |    0.54 | 0.0458 |      80 B |          NA |
-| Yield_Return_Enumeration      | 1000   |   4,295.3 ns |    208.15 ns |     613.75 ns |   4,125.1 ns |  2.90 |    0.42 |      - |         - |          NA |
-| Multiple_Enumeration          | 1000   |   3,877.1 ns |    127.64 ns |     366.21 ns |   3,773.7 ns |  2.62 |    0.26 | 0.0458 |      80 B |          NA |
-| Span_For                      | 1000   |     877.7 ns |      9.05 ns |       8.47 ns |     874.6 ns |  0.59 |    0.02 |      - |         - |          NA |
-|                               |        |              |              |               |              |       |         |        |           |             |
-| **List_For_Optimized**            | **100000** | **137,005.1 ns** |    **538.31 ns** |     **503.54 ns** | **136,956.3 ns** |  **1.00** |    **0.01** |      **-** |         **-** |          **NA** |
-| List_Foreach                  | 100000 | 140,313.2 ns |  2,558.67 ns |   2,393.38 ns | 140,472.3 ns |  1.02 |    0.02 |      - |         - |          NA |
-| IEnumerable_Interface_Foreach | 100000 | 128,770.5 ns |  9,130.38 ns |  26,921.14 ns | 126,787.4 ns |  0.94 |    0.20 |      - |         - |          NA |
-| IEnumerable_Linq_Deferred     | 100000 |           NA |           NA |            NA |           NA |     ? |       ? |     NA |        NA |           ? |
-| Yield_Return_Enumeration      | 100000 | 471,503.3 ns | 28,348.66 ns |  83,586.67 ns | 460,538.8 ns |  3.44 |    0.61 |      - |         - |          NA |
-| Multiple_Enumeration          | 100000 | 549,135.7 ns | 37,791.19 ns | 111,428.19 ns | 592,920.6 ns |  4.01 |    0.81 |      - |      80 B |          NA |
-| Span_For                      | 100000 |  89,248.6 ns |  1,764.96 ns |   2,101.06 ns |  88,238.3 ns |  0.65 |    0.02 |      - |         - |          NA |
+| Method               | N      | Mean         | Error        | StdDev       | Median       | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
+|--------------------- |------- |-------------:|-------------:|-------------:|-------------:|------:|--------:|-------:|----------:|------------:|
+| **List_For**             | **1000**   |     **947.1 ns** |     **25.18 ns** |     **71.02 ns** |     **913.9 ns** |  **1.01** |    **0.10** |      **-** |         **-** |          **NA** |
+| List_Foreach         | 1000   |   1,440.0 ns |     22.55 ns |     32.35 ns |   1,430.4 ns |  1.53 |    0.11 |      - |         - |          NA |
+| IEnumerable_Foreach  | 1000   |   6,403.0 ns |    162.87 ns |    454.01 ns |   6,226.6 ns |  6.79 |    0.66 | 0.0229 |      40 B |          NA |
+| Array_Foreach        | 1000   |     597.3 ns |      7.20 ns |      6.38 ns |     593.6 ns |  0.63 |    0.04 |      - |         - |          NA |
+| Linq_Deferred        | 1000   |   4,369.0 ns |    150.76 ns |    422.75 ns |   4,182.4 ns |  4.64 |    0.55 | 0.0610 |     104 B |          NA |
+| Yield_Enumeration    | 1000   |   2,432.6 ns |     48.58 ns |     59.66 ns |   2,442.2 ns |  2.58 |    0.18 |      - |         - |          NA |
+| Multiple_Enumeration | 1000   |   4,019.0 ns |    178.31 ns |    497.06 ns |   3,804.7 ns |  4.26 |    0.60 | 0.0916 |     144 B |          NA |
+| Span_For             | 1000   |   1,402.8 ns |     18.98 ns |     16.82 ns |   1,398.6 ns |  1.49 |    0.10 |      - |         - |          NA |
+|                      |        |              |              |              |              |       |         |        |           |             |
+| **List_For**             | **100000** |  **89,711.5 ns** |  **1,742.02 ns** |  **1,710.89 ns** |  **89,168.9 ns** |  **1.00** |    **0.03** |      **-** |         **-** |          **NA** |
+| List_Foreach         | 100000 |  75,348.1 ns |  1,448.29 ns |  1,283.88 ns |  75,069.7 ns |  0.84 |    0.02 |      - |         - |          NA |
+| IEnumerable_Foreach  | 100000 | 634,501.9 ns | 12,681.35 ns | 34,928.14 ns | 649,132.0 ns |  7.08 |    0.41 |      - |      40 B |          NA |
+| Array_Foreach        | 100000 |  58,740.2 ns |    503.23 ns |    470.72 ns |  58,436.1 ns |  0.65 |    0.01 |      - |         - |          NA |
+| Linq_Deferred        | 100000 |           NA |           NA |           NA |           NA |     ? |       ? |     NA |        NA |           ? |
+| Yield_Enumeration    | 100000 | 230,605.9 ns |  1,503.42 ns |  1,332.75 ns | 230,244.8 ns |  2.57 |    0.05 |      - |         - |          NA |
+| Multiple_Enumeration | 100000 | 415,383.4 ns |  3,803.65 ns |  3,176.22 ns | 414,026.6 ns |  4.63 |    0.09 |      - |     144 B |          NA |
+| Span_For             | 100000 |  58,595.5 ns |    999.37 ns |    981.51 ns |  58,176.1 ns |  0.65 |    0.02 |      - |         - |          NA |
 
 Benchmarks with issues:
-  EnumerationBenchmarks.IEnumerable_Linq_Deferred: DefaultJob [N=100000]
+  EnumerationBenchmarks.Linq_Deferred: DefaultJob [N=100000]

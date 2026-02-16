@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>EnumerationBenchmarks-20260215-120841</title>
+<title>EnumerationBenchmarks-20260216-184352</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -22,22 +22,24 @@ Intel Core i5-6300U CPU 2.40GHz (Max: 2.50GHz) (Skylake), 1 CPU, 4 logical and 2
 <pre><code></code></pre>
 
 <table>
-<thead><tr><th>Method                 </th><th>N</th><th>Mean  </th><th>Error </th><th>StdDev </th><th>Median</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
+<thead><tr><th>Method        </th><th>N</th><th>Mean  </th><th>Error </th><th>StdDev</th><th>Median</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
 </tr>
-</thead><tbody><tr><td>List_For_Optimized</td><td>1000</td><td>1,482.9 ns</td><td>29.62 ns</td><td>42.48 ns</td><td>1,478.7 ns</td><td>1.00</td><td>0.04</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>List_Foreach</td><td>1000</td><td>769.2 ns</td><td>15.35 ns</td><td>28.84 ns</td><td>760.7 ns</td><td>0.52</td><td>0.02</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>IEnumerable_Interface_Foreach</td><td>1000</td><td>996.3 ns</td><td>29.60 ns</td><td>85.86 ns</td><td>969.5 ns</td><td>0.67</td><td>0.06</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>IEnumerable_Linq_Deferred</td><td>1000</td><td>4,565.3 ns</td><td>268.40 ns</td><td>791.37 ns</td><td>4,528.8 ns</td><td>3.08</td><td>0.54</td><td>0.0458</td><td>80 B</td><td>NA</td>
-</tr><tr><td>Yield_Return_Enumeration</td><td>1000</td><td>4,295.3 ns</td><td>208.15 ns</td><td>613.75 ns</td><td>4,125.1 ns</td><td>2.90</td><td>0.42</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>Multiple_Enumeration</td><td>1000</td><td>3,877.1 ns</td><td>127.64 ns</td><td>366.21 ns</td><td>3,773.7 ns</td><td>2.62</td><td>0.26</td><td>0.0458</td><td>80 B</td><td>NA</td>
-</tr><tr><td>Span_For</td><td>1000</td><td>877.7 ns</td><td>9.05 ns</td><td>8.47 ns</td><td>874.6 ns</td><td>0.59</td><td>0.02</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>List_For_Optimized</td><td>100000</td><td>137,005.1 ns</td><td>538.31 ns</td><td>503.54 ns</td><td>136,956.3 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>List_Foreach</td><td>100000</td><td>140,313.2 ns</td><td>2,558.67 ns</td><td>2,393.38 ns</td><td>140,472.3 ns</td><td>1.02</td><td>0.02</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>IEnumerable_Interface_Foreach</td><td>100000</td><td>128,770.5 ns</td><td>9,130.38 ns</td><td>26,921.14 ns</td><td>126,787.4 ns</td><td>0.94</td><td>0.20</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>IEnumerable_Linq_Deferred</td><td>100000</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>?</td><td>?</td><td>NA</td><td>NA</td><td>?</td>
-</tr><tr><td>Yield_Return_Enumeration</td><td>100000</td><td>471,503.3 ns</td><td>28,348.66 ns</td><td>83,586.67 ns</td><td>460,538.8 ns</td><td>3.44</td><td>0.61</td><td>-</td><td>-</td><td>NA</td>
-</tr><tr><td>Multiple_Enumeration</td><td>100000</td><td>549,135.7 ns</td><td>37,791.19 ns</td><td>111,428.19 ns</td><td>592,920.6 ns</td><td>4.01</td><td>0.81</td><td>-</td><td>80 B</td><td>NA</td>
-</tr><tr><td>Span_For</td><td>100000</td><td>89,248.6 ns</td><td>1,764.96 ns</td><td>2,101.06 ns</td><td>88,238.3 ns</td><td>0.65</td><td>0.02</td><td>-</td><td>-</td><td>NA</td>
+</thead><tbody><tr><td>List_For</td><td>1000</td><td>947.1 ns</td><td>25.18 ns</td><td>71.02 ns</td><td>913.9 ns</td><td>1.01</td><td>0.10</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>List_Foreach</td><td>1000</td><td>1,440.0 ns</td><td>22.55 ns</td><td>32.35 ns</td><td>1,430.4 ns</td><td>1.53</td><td>0.11</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>IEnumerable_Foreach</td><td>1000</td><td>6,403.0 ns</td><td>162.87 ns</td><td>454.01 ns</td><td>6,226.6 ns</td><td>6.79</td><td>0.66</td><td>0.0229</td><td>40 B</td><td>NA</td>
+</tr><tr><td>Array_Foreach</td><td>1000</td><td>597.3 ns</td><td>7.20 ns</td><td>6.38 ns</td><td>593.6 ns</td><td>0.63</td><td>0.04</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Linq_Deferred</td><td>1000</td><td>4,369.0 ns</td><td>150.76 ns</td><td>422.75 ns</td><td>4,182.4 ns</td><td>4.64</td><td>0.55</td><td>0.0610</td><td>104 B</td><td>NA</td>
+</tr><tr><td>Yield_Enumeration</td><td>1000</td><td>2,432.6 ns</td><td>48.58 ns</td><td>59.66 ns</td><td>2,442.2 ns</td><td>2.58</td><td>0.18</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Multiple_Enumeration</td><td>1000</td><td>4,019.0 ns</td><td>178.31 ns</td><td>497.06 ns</td><td>3,804.7 ns</td><td>4.26</td><td>0.60</td><td>0.0916</td><td>144 B</td><td>NA</td>
+</tr><tr><td>Span_For</td><td>1000</td><td>1,402.8 ns</td><td>18.98 ns</td><td>16.82 ns</td><td>1,398.6 ns</td><td>1.49</td><td>0.10</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>List_For</td><td>100000</td><td>89,711.5 ns</td><td>1,742.02 ns</td><td>1,710.89 ns</td><td>89,168.9 ns</td><td>1.00</td><td>0.03</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>List_Foreach</td><td>100000</td><td>75,348.1 ns</td><td>1,448.29 ns</td><td>1,283.88 ns</td><td>75,069.7 ns</td><td>0.84</td><td>0.02</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>IEnumerable_Foreach</td><td>100000</td><td>634,501.9 ns</td><td>12,681.35 ns</td><td>34,928.14 ns</td><td>649,132.0 ns</td><td>7.08</td><td>0.41</td><td>-</td><td>40 B</td><td>NA</td>
+</tr><tr><td>Array_Foreach</td><td>100000</td><td>58,740.2 ns</td><td>503.23 ns</td><td>470.72 ns</td><td>58,436.1 ns</td><td>0.65</td><td>0.01</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Linq_Deferred</td><td>100000</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>?</td><td>?</td><td>NA</td><td>NA</td><td>?</td>
+</tr><tr><td>Yield_Enumeration</td><td>100000</td><td>230,605.9 ns</td><td>1,503.42 ns</td><td>1,332.75 ns</td><td>230,244.8 ns</td><td>2.57</td><td>0.05</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Multiple_Enumeration</td><td>100000</td><td>415,383.4 ns</td><td>3,803.65 ns</td><td>3,176.22 ns</td><td>414,026.6 ns</td><td>4.63</td><td>0.09</td><td>-</td><td>144 B</td><td>NA</td>
+</tr><tr><td>Span_For</td><td>100000</td><td>58,595.5 ns</td><td>999.37 ns</td><td>981.51 ns</td><td>58,176.1 ns</td><td>0.65</td><td>0.02</td><td>-</td><td>-</td><td>NA</td>
 </tr></tbody></table>
 </body>
 </html>
